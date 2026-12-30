@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRTUAL TRY: Virtual Try-On</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<header><h1>VIRTUAL TRY</h1><p>Upload your photo, pick a garment, then drag it into place.</p></header>
+<main>
+<canvas id="stage" width="480" height="640" aria-label="Try-on preview"></canvas>
+<aside>
+  <h2>Your photo</h2>
+  <label class="file">Upload photo <input id="photo" type="file" accept="image/*" hidden></label>
+  <button id="cam">Start camera</button>
+  <h2>Clothes</h2>
+  <div id="items"></div>
+  <div id="swatches"></div>
+  <label>Any colour <input id="color" type="color" value="#c2334d"></label>
+  <label class="file">Add your own garment (transparent PNG) <input id="own" type="file" accept="image/png,image/webp" hidden></label>
+  <h2>Fit</h2>
+  <button id="auto" class="primary">Auto fit</button>
+  <label>Width <input id="w" type="range" min="60" max="600" value="260"></label>
+  <label>Length <input id="h" type="range" min="60" max="700" value="260"></label>
+  <label>Rotate <input id="r" type="range" min="-45" max="45" value="0"></label>
+  <label>See-through <input id="a" type="range" min="30" max="100" value="100"></label>
+  <button id="reset">Reset fit</button>
+  <button id="save" class="primary">Save picture</button>
+  <p id="msg" role="status"></p>
+</aside>
+</main>
+<video id="video" playsinline muted></video>
+<script src="script.js"></script>
+</body>
+</html>
